@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Royal Kings Lode Mining</title>
+
+    <!-- SEO & Metadata -->
+    <meta name="description"
+        content="Royal Kings Lode Mining is a UK-headquartered mining company advancing responsible gold and strategic mineral development in Nigeria.">
+    <link rel="canonical" href="https://example.com/index.html">
+
+    <!-- OpenGraph / Social Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://example.com/index.html">
+    <meta property="og:title" content="About Us | Royal Kings Lode Mining">
+    <meta property="og:description"
+        content="Royal Kings Lode Mining is a UK-headquartered mining company advancing responsible gold and strategic mineral development in Nigeria.">
+    <meta property="og:image" content="https://example.com/placeholder-og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- 
+      ==============================================
+      1. COMPONENT CSS: Header & Footer
+      ============================================== 
+    -->
+    <style>
+        /* Theme Variables for Header/Footer */
+        :root {
+            --rk-bg: #FFFFFF;
+            --rk-bg-alt: #F9F9FA;
+            --rk-text: #111827;
+            --rk-text-muted: #6B7280;
+            --rk-gold: #C29C6B;
+            --rk-gold-hover: #A8865A;
+            --rk-border: #E5E7EB;
+            --rk-footer-bg: #111111;
+            --rk-footer-text: #F3F4F6;
+            --rk-footer-muted: #9CA3AF;
+
+            --rk-font: 'Inter', system-ui, -apple-system, sans-serif;
+
+            --rk-header-h-default: clamp(70px, 8vh, 90px);
+            --rk-header-h-compact: 60px;
+
+            --rk-container-max: 1400px;
+            --rk-px: clamp(1.5rem, 5vw, 4rem);
+
+            --rk-shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.03);
+            --rk-shadow-md: 0 10px 40px rgba(0, 0, 0, 0.08);
+
+            --rk-transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            :root {
+                --rk-transition: 0s;
+            }
+        }
+
+        .rk-component,
+        .rk-component * {
+            box-sizing: border-box;
+        }
+
+        /* HEADER STYLES */
+        .rk-header-spacer {
+            height: var(--rk-header-h-default);
+        }
+
+        .rk-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--rk-header-h-default);
+            background-color: transparent;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 9999;
+            font-family: var(--rk-font);
+            transition: height var(--rk-transition), background-color var(--rk-transition), transform var(--rk-transition), box-shadow var(--rk-transition), border-color var(--rk-transition);
+            transform: translateY(0);
+        }
+
+        .rk-header.is-scrolled {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            height: var(--rk-header-h-compact);
+            box-shadow: var(--rk-shadow-sm);
+            border-bottom-color: var(--rk-border);
+        }
+
+        .rk-header.is-hidden {
+            transform: translateY(-100%);
+        }
+
+        .rk-header.is-scrolled:not(.is-hidden) {
+            transform: translateY(0);
+        }
+
+        .rk-header-inner {
+            max-width: var(--rk-container-max);
+            margin: 0 auto;
+            padding: 0 var(--rk-px);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .rk-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            position: relative;
+            z-index: 10001;
+        }
+
+        .rk-logo:focus-visible {
+            outline: 2px solid var(--rk-gold);
+            outline-offset: 4px;
+        }
+
+        .rk-logo-svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--rk-bg);
+            transition: fill var(--rk-transition);
+        }
+
+        .rk-logo-text {
+            font-size: clamp(1.125rem, 2vw, 1.25rem);
+            font-weight: 700;
+            color: var(--rk-bg);
+            letter-spacing: -0.02em;
+            transition: color var(--rk-transition);
+        }
+
+        .rk-logo-text span {
+            color: var(--rk-gold);
+        }
+
+        .rk-header.is-scrolled .rk-logo-svg {
+            fill: var(--rk-text);
+        }
+
+        .rk-header.is-scrolled .rk-logo-text,
+        body.rk-menu-open .rk-logo-text {
+            color: var(--rk-text);
+        }
+
+        .rk-nav-desktop {
+            display: none;
+        }
+
+        @media (min-width: 1025px) {
+            .rk-nav-desktop {
+                display: flex;
+                align-items: center;
+                gap: 2.5rem;
+            }
+        }
+
+        .rk-nav-link {
+            position: relative;
+            color: var(--rk-bg);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            padding: 0.5rem 0;
+            transition: color var(--rk-transition);
+        }
+
+        .rk-header.is-scrolled .rk-nav-link {
+            color: var(--rk-text);
+        }
+
+        .rk-nav-link:focus-visible {
+            outline: 2px solid var(--rk-gold);
+            outline-offset: 4px;
+            border-radius: 2px;
+        }
+
+        .rk-nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--rk-gold);
+            transition: width var(--rk-transition), left var(--rk-transition);
+        }
+
+        .rk-nav-link:hover::after,
+        .rk-nav-link:focus-visible::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .rk-nav-link[aria-current="page"] {
+            font-weight: 600;
+            color: var(--rk-gold) !important;
+        }
+
+        .rk-nav-link[aria-current="page"]::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .rk-nav-toggle {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 6px;
+            width: 44px;
+            height: 44px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 10001;
+            padding: 0 10px;
+        }
+
+        @media (min-width: 1025px) {
+            .rk-nav-toggle {
+                display: none;
+            }
+        }
+
+        .rk-nav-toggle:focus-visible {
+            outline: 2px solid var(--rk-gold);
+        }
+
+        .rk-hamburger-line {
+            width: 100%;
+            height: 2px;
+            background-color: var(--rk-bg);
+            transition: transform var(--rk-transition), opacity var(--rk-transition), background-color var(--rk-transition);
+        }
+
+        .rk-header.is-scrolled .rk-hamburger-line,
+        body.rk-menu-open .rk-hamburger-line {
+            background-color: var(--rk-text);
+        }
+
+        body.rk-menu-open .rk-hamburger-line:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        body.rk-menu-open .rk-hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        body.rk-menu-open .rk-hamburger-line:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        .rk-mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity var(--rk-transition), visibility var(--rk-transition);
+        }
+
+        body.rk-menu-open .rk-mobile-overlay {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .rk-mobile-panel {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background-color: var(--rk-bg);
+            z-index: 10000;
+            box-shadow: var(--rk-shadow-md);
+            display: flex;
+            flex-direction: column;
+            padding: clamp(80px, 12vh, 120px) var(--rk-px) 2rem;
+            transition: right var(--rk-transition);
+            visibility: hidden;
+            overflow-y: auto;
+        }
+
+        body.rk-menu-open .rk-mobile-panel {
+            right: 0;
+            visibility: visible;
+        }
+
+        .rk-mobile-nav {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            flex-grow: 1;
+        }
+
+        .rk-mobile-nav .rk-nav-link {
+            font-size: 1.5rem;
+            color: var(--rk-text);
+            width: 100%;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--rk-border);
+        }
+
+        .rk-mobile-nav .rk-nav-link::after {
+            display: none;
+        }
+
+        .rk-mobile-nav .rk-nav-link:hover {
+            color: var(--rk-gold);
+            padding-left: 0.5rem;
+        }
+
+        .rk-mobile-contact {
+            margin-top: auto;
+            padding-top: 2rem;
+        }
+
+        .rk-mobile-contact a {
+            display: block;
+            font-size: 1rem;
+            color: var(--rk-text-muted);
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+        }
+
+        /* FOOTER STYLES */
+        .rk-footer {
+            background-color: var(--rk-footer-bg);
+            color: var(--rk-footer-text);
+            font-family: var(--rk-font);
+            padding: clamp(4rem, 8vw, 6rem) 0 0;
+        }
+
+        .rk-footer-inner {
+            max-width: var(--rk-container-max);
+            margin: 0 auto;
+            padding: 0 var(--rk-px);
+        }
+
+        .rk-footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1.5fr 1fr;
+            gap: clamp(3rem, 5vw, 6rem);
+            margin-bottom: clamp(3rem, 5vw, 5rem);
+        }
+
+        @media (max-width: 1024px) {
+            .rk-footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .rk-footer-brand {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .rk-footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        .rk-footer h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--rk-footer-muted);
+            margin: 0 0 1.5rem 0;
+        }
+
+        .rk-footer-brand .rk-logo-text {
+            color: var(--rk-bg);
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .rk-footer p,
+        .rk-footer address {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--rk-footer-muted);
+            font-style: normal;
+            margin: 0 0 1rem 0;
+            font-weight: 400;
+        }
+
+        .rk-footer-brand p {
+            max-width: 400px;
+        }
+
+        .rk-footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        @media (min-width: 1025px) {
+            .rk-footer-links {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .rk-footer-links a {
+            color: var(--rk-footer-text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color var(--rk-transition);
+            position: relative;
+            display: inline-block;
+        }
+
+        .rk-footer-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--rk-gold);
+            transition: width var(--rk-transition);
+        }
+
+        .rk-footer-links a:hover,
+        .rk-footer-links a:focus-visible {
+            color: var(--rk-gold);
+        }
+
+        .rk-footer-links a:hover::after,
+        .rk-footer-links a:focus-visible::after {
+            width: 100%;
+        }
+
+        .rk-footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .rk-footer-bottom {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+        }
+
+        .rk-disclaimer {
+            font-size: 0.75rem;
+            color: var(--rk-footer-muted);
+            max-width: 700px;
+            line-height: 1.5;
+        }
+
+        .rk-copyright {
+            font-size: 0.85rem;
+            color: var(--rk-footer-muted);
+            white-space: nowrap;
+        }
+
+        body.rk-scroll-locked {
+            overflow: hidden;
+        }
+    </style>
+
+    <!-- 
+      ==============================================
+      2. PAGE CSS: Main Sustainability Body
+      ============================================== 
+    -->
+    <style>
+        /* Base / Variables */
+        :root {
+            --c-white: #FFFFFF;
+            --c-offwhite: #F8F9FA;
+            --c-gray-100: #F3F4F6;
+            --c-gray-200: #E5E7EB;
+            --c-gray-500: #6B7280;
+            --c-charcoal: #111827;
+            --c-charcoal-light: #1F2937;
+            --c-gold: #C29C6B;
+
+            --spacing-y: clamp(5rem, 10vw, 8rem);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--rk-font);
+            color: var(--c-charcoal);
+            background-color: var(--c-white);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3 {
+            line-height: 1.2;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: var(--c-charcoal);
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            margin-bottom: 2rem;
+        }
+
+        p {
+            font-size: 1.125rem;
+            color: var(--c-gray-500);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Layout Blocks */
+        section {
+            padding: var(--spacing-y) 0;
+        }
+
+        .bg-offwhite {
+            background-color: var(--c-offwhite);
+            border-top: 1px solid var(--c-gray-200);
+            border-bottom: 1px solid var(--c-gray-200);
+        }
+
+        .bg-charcoal {
+            background-color: var(--c-charcoal);
+            color: var(--c-white);
+        }
+
+        .bg-charcoal h2 {
+            color: var(--c-white);
+        }
+
+        .bg-charcoal p {
+            color: var(--c-gray-200);
+        }
+
+        .container {
+            max-width: var(--rk-container-max);
+            margin: 0 auto;
+            padding: 0 var(--rk-px);
+        }
+
+        .max-w-prose {
+            max-width: 800px;
+        }
+
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Buttons (Premium) */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-radius: 4px;
+            /* Slightly more rounded for a modern premium feel */
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            letter-spacing: 0.03em;
+            outline-offset: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background-color: var(--c-charcoal);
+            color: var(--c-white);
+            border: 1px solid var(--c-charcoal);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--c-gold);
+            border-color: var(--c-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(194, 156, 107, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--c-charcoal);
+            border: 1px solid var(--c-gray-200);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--c-charcoal);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-gold {
+            background-color: var(--c-gold);
+            color: var(--c-white);
+            border: 1px solid var(--c-gold);
+        }
+
+        .btn-gold:hover {
+            background-color: var(--c-charcoal);
+            border-color: var(--c-charcoal);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(17, 24, 39, 0.3);
+        }
+
+        .btn-outline-white {
+            background-color: transparent;
+            color: var(--c-white);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-outline-white:hover {
+            border-color: var(--c-white);
+            background-color: var(--c-white);
+            color: var(--c-charcoal);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-ghost {
+            color: var(--c-charcoal);
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--c-gold);
+            border-radius: 0;
+            font-weight: 500;
+        }
+
+        .btn-ghost:hover {
+            color: var(--c-gold);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* --- Scroll Reveal Animations --- */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-up.active,
+        .reveal-left.active,
+        .reveal-right.active,
+        .reveal-scale.active {
+            opacity: 1;
+            transform: translate(0) scale(1);
+        }
+
+        .delay-100 {
+            transition-delay: 100ms;
+        }
+
+        .delay-200 {
+            transition-delay: 200ms;
+        }
+
+        .delay-300 {
+            transition-delay: 300ms;
+        }
+
+        .delay-400 {
+            transition-delay: 400ms;
+        }
+
+        .delay-500 {
+            transition-delay: 500ms;
+        }
+
+        .mt-8 {
+            margin-top: 2rem;
+        }
+
+        /* Structural Elements */
+        .gold-line {
+            height: 2px;
+            width: 60px;
+            background-color: var(--c-gold);
+            margin-bottom: 2rem;
+        }
+
+        .gold-line-center {
+            margin: 0 auto 2rem;
+        }
+
+        .text-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        @media (max-width: 900px) {
+            .text-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* Lists */
+        .bullet-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 2rem;
+        }
+
+        .bullet-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--c-charcoal);
+            font-size: 1.125rem;
+            letter-spacing: -0.01em;
+        }
+
+        .bg-charcoal .bullet-list li {
+            color: var(--c-white);
+        }
+
+        .bullet-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.55rem;
+            width: 6px;
+            height: 6px;
+            background-color: var(--c-gold);
+            border-radius: 50%;
+        }
+
+        .sdg-list li {
+            font-weight: 500;
+            font-size: 1.25rem;
+        }
+
+        .sdg-note {
+            font-size: 0.95rem;
+            color: var(--c-gray-500);
+            font-style: italic;
+            border-left: 2px solid var(--c-gray-200);
+            padding-left: 1rem;
+            margin-top: 2rem;
+        }
+
+        /* 1. Hero Section (Compact) */
+        .hero {
+            position: relative;
+            min-height: auto;
+            display: flex;
+            align-items: center;
+            background-color: var(--c-white);
+            color: var(--c-charcoal);
+            padding-top: calc(var(--rk-header-h-default) + clamp(28px, 4vw, 64px));
+            padding-bottom: clamp(28px, 4vw, 64px);
+            margin-bottom: clamp(16px, 2vw, 28px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(24px, 3vw, 38px);
+            color: var(--c-white);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            color: var(--c-white);
+            margin: 0 auto 2.5rem auto;
+            max-width: 700px;
+        }
+
+        /* Enhancing specific sections */
+        .purpose-section {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: var(--c-charcoal);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==============================================
+         HEADER COMPONENT
+         ============================================== -->
+    <header class="rk-header rk-component" id="rk-header">
+        <div class="rk-header-inner">
+            <!-- Logo -->
+            <a href="index.html" class="rk-logo" aria-label="Royal Kings Lode Mining Homepage">
+                <svg class="rk-logo-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 22h20L12 2zM12 7l6 12H6l6-12z" />
+                </svg>
+                <div class="rk-logo-text">RKLM<span>.</span></div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="rk-nav-desktop" aria-label="Main Navigation">
+                <a href="index.html" class="rk-nav-link" data-route="/index.html">Home</a>
+                <a href="about.html" class="rk-nav-link" data-route="/about.html">About</a>
+                <a href="operations.html" class="rk-nav-link" data-route="/operations.html">Operations</a>
+                <a href="geology.html" class="rk-nav-link" data-route="/geology.html">Geology</a>
+                <a href="sustainability.html" class="rk-nav-link" data-route="/sustainability.html">Sustainability</a>
+                <a href="governance.html" class="rk-nav-link" data-route="/governance.html">Governance</a>
+                <a href="contact.html" class="rk-nav-link" data-route="/contact.html">Contact</a>
+            </nav>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button class="rk-nav-toggle" id="rk-mobile-toggle" aria-expanded="false" aria-controls="rk-mobile-menu"
+                aria-label="Open navigation menu">
+                <div class="rk-hamburger-line"></div>
+                <div class="rk-hamburger-line"></div>
+                <div class="rk-hamburger-line"></div>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Off-Canvas Panel -->
+    <div class="rk-mobile-overlay" id="rk-mobile-overlay" tabindex="-1"></div>
+    <div class="rk-mobile-panel rk-component" id="rk-mobile-menu" role="dialog" aria-modal="true"
+        aria-label="Mobile Navigation Menu">
+        <nav class="rk-mobile-nav" aria-label="Mobile Navigation">
+            <a href="index.html" class="rk-nav-link" data-route="/index.html">Home</a>
+            <a href="about.html" class="rk-nav-link" data-route="/about.html">About</a>
+            <a href="operations.html" class="rk-nav-link" data-route="/operations.html">Operations</a>
+            <a href="geology.html" class="rk-nav-link" data-route="/geology.html">Geology</a>
+            <a href="sustainability.html" class="rk-nav-link" data-route="/sustainability.html">Sustainability</a>
+            <a href="governance.html" class="rk-nav-link" data-route="/governance.html">Governance</a>
+            <a href="contact.html" class="rk-nav-link" data-route="/contact.html">Contact</a>
+        </nav>
+
+        <div class="rk-mobile-contact">
+            <a href="mailto:enquiries@rklm.com">enquiries@rklm.com</a>
+            <span style="color: var(--rk-text-muted); font-size: 0.875rem;">UK Headquarters</span>
+        </div>
+    </div>
+
+
+    <!-- ==============================================
+         PAGE CONTENT: 7 SECTIONS
+         ============================================== -->
+
+    <!-- SECTION 1 — HERO -->
+    <section class="hero"
+        style="background-image: linear-gradient(rgba(17, 24, 39, 0.6), rgba(17, 24, 39, 0.7)), url(about_hero_1772473819528.png);">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="reveal-up">About Royal Kings Lode Mining</h1>
+                <p class="reveal-up delay-100">Royal Kings Lode Mining is a UK-headquartered mining company focused on
+                    responsible gold and strategic mineral development in Nigeria. Our approach integrates disciplined
+                    governance, environmental stewardship, and sustainable economic advancement.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2 — OUR STORY -->
+    <section class="bg-offwhite">
+        <div class="container max-w-prose">
+            <div class="gold-line reveal-scale"></div>
+            <h2 class="reveal-up">Founded with Purpose</h2>
+            <div class="purpose-section reveal-up delay-100">
+                <p>Established in 2023, Royal Kings Lode Mining was created to respond to growing global demand for
+                    responsibly sourced gold and strategic minerals. The company was founded on the belief that mineral
+                    development must be conducted in a manner that strengthens local economies, protects the
+                    environment, and aligns with international governance standards.</p>
+                <p>Our operations are centered in Osun State, Nigeria, within a gold-bearing geological corridor
+                    recognized for its mineral potential. With a long-tenure license framework supporting operational
+                    stability, RKLM is positioned for structured and phased development.</p>
+            </div>
+
+            <div class="reveal-up delay-200 mt-8" style="width: 100%;"><img
+                    src="https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?q=80&w=1200&auto=format&fit=crop"
+                    alt="Corporate Detail"
+                    style="width: 100%; height: auto; max-height: 450px; object-fit: cover; border-radius: 4px; box-shadow: var(--rk-shadow-md);">
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3 — OUR PURPOSE & STRATEGIC DIRECTION -->
+    <section>
+        <div class="container">
+            <div class="text-grid">
+                <div class="reveal-left">
+                    <div class="gold-line"></div>
+                    <h2>Responsible Resource Development</h2>
+                    <p>RKLM’s purpose is to unlock mineral value through environmentally conscious, socially
+                        responsible, and governance-aligned operations.</p>
+                    <p>We view mining not as an isolated industrial activity, but as a platform for sustainable regional
+                        transformation.</p>
+                </div>
+                <div class="reveal-right delay-200">
+                    <p>Our strategic direction is built on three pillars:</p>
+                    <ul class="bullet-list">
+                        <li>Sustainable Mineral Extraction</li>
+                        <li>Institutional Governance and Compliance</li>
+                        <li>Community-Centered Economic Participation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4 — ENVIRONMENTAL COMMITMENT -->
+    <section class="bg-charcoal">
+        <div class="container">
+            <div class="text-grid">
+                <div class="reveal-up">
+                    <div class="gold-line"></div>
+                    <h2>Environmental Stewardship as a Core Principle</h2>
+                    <p>Environmental protection is embedded into RKLM’s operational planning and development phases.</p>
+                    <p>RKLM seeks to minimize ecological footprint while maintaining long-term land value preservation.
+                    </p>
+                </div>
+                <div class="reveal-up delay-200">
+                    <p style="color: var(--c-white);">Our commitments include:</p>
+                    <ul class="bullet-list">
+                        <li>Structured environmental impact assessments</li>
+                        <li>Water resource management systems</li>
+                        <li>Progressive land rehabilitation planning</li>
+                        <li>Responsible waste and tailings management</li>
+                        <li>Reduced surface disturbance through mechanized efficiency</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5 — SOCIAL IMPACT & COMMUNITY ENGAGEMENT -->
+    <section class="bg-offwhite">
+        <div class="container">
+            <div class="text-grid">
+                <div class="reveal-left">
+                    <div class="gold-line"></div>
+                    <h2>Building Shared Prosperity</h2>
+                    <p>We recognize that responsible mining must deliver tangible benefits to host communities.</p>
+                    <p>Our engagement framework supports sustainable socioeconomic development beyond the life of the
+                        mine.</p>
+                </div>
+                <div class="reveal-right delay-200">
+                    <p>RKLM prioritizes:</p>
+                    <ul class="bullet-list">
+                        <li>Local workforce participation and training</li>
+                        <li>Transparent stakeholder engagement</li>
+                        <li>Infrastructure support initiatives</li>
+                        <li>Safe and inclusive work environments</li>
+                        <li>Respect for community heritage and land use</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6 — GOVERNANCE & ETHICAL FRAMEWORK -->
+    <section>
+        <div class="container max-w-prose">
+            <div class="gold-line reveal-scale"></div>
+            <h2 class="reveal-up">Governance-Led Development</h2>
+
+            <p class="reveal-up delay-100">Royal Kings Lode Mining operates within structured governance frameworks
+                aligned with UK corporate standards and Nigerian regulatory requirements.</p>
+
+            <p class="reveal-up delay-200" style="color: var(--c-charcoal); margin-top: 2rem;">Our governance model
+                emphasizes:</p>
+            <ul class="bullet-list reveal-up delay-200">
+                <li>Regulatory compliance across all operations</li>
+                <li>Transparent decision-making structures</li>
+                <li>Risk management oversight</li>
+                <li>Ethical supply chain practices</li>
+                <li>Long-term accountability and reporting discipline</li>
+            </ul>
+
+            <p class="reveal-up delay-300" style="margin-top: 2rem;">We believe governance integrity is essential to
+                environmental protection, community trust, and operational stability.</p>
+        </div>
+    </section>
+
+    <!-- SECTION 7 — GLOBAL ALIGNMENT & SDG CONTRIBUTION -->
+    <section class="bg-charcoal">
+        <div class="container">
+            <div class="text-grid">
+                <div class="reveal-left">
+                    <div class="gold-line"></div>
+                    <h2>Aligned with Global Sustainability Goals</h2>
+                    <p>RKLM’s operational philosophy aligns with key United Nations Sustainable Development Goals
+                        (SDGs).</p>
+                    <p>By integrating sustainability metrics into planning and oversight processes, RKLM seeks to
+                        contribute to long-term environmental balance and inclusive economic growth.</p>
+                </div>
+                <div class="reveal-right delay-200">
+                    <p style="color: var(--c-white);">Our target SDGs include:</p>
+                    <ul class="bullet-list sdg-list">
+                        <li>SDG 8 – Decent Work & Economic Growth</li>
+                        <li>SDG 9 – Industry, Innovation & Infrastructure</li>
+                        <li>SDG 12 – Responsible Consumption & Production</li>
+                        <li>SDG 13 – Climate Action</li>
+                        <li>SDG 15 – Life on Land</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8 — CLOSING -->
+    <section>
+        <div class="container max-w-prose text-center">
+            <div class="gold-line gold-line-center reveal-scale"></div>
+            <h3 class="reveal-up"
+                style="font-size: 1.5rem; margin: 2rem 0; color: var(--c-charcoal); line-height: 1.6;">
+                Royal Kings Lode Mining remains committed to advancing mineral development responsibly — protecting
+                natural ecosystems, empowering communities, and strengthening institutional governance for generations
+                to come.
+            </h3>
+
+            <div class="reveal-up delay-200 mt-8">
+                <a href="contact.html" class="btn btn-primary">Contact Our Corporate Team</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================================
+         FOOTER COMPONENT
+         ============================================== -->
+    <footer class="rk-footer rk-component">
+        <div class="rk-footer-inner">
+            <div class="rk-footer-grid">
+
+                <!-- Brand Column -->
+                <div class="rk-footer-brand">
+                    <a href="index.html" class="rk-logo-text" aria-label="Homepage" style="text-decoration: none;">
+                        RKLM<span style="color: var(--rk-gold);">.</span>
+                    </a>
+                    <p>A UK-headquartered mining corporation executing disciplined resource development across global
+                        jurisdictions.</p>
+                </div>
+
+                <!-- Navigation Column -->
+                <nav aria-label="Footer Navigation">
+                    <h3>Navigation</h3>
+                    <ul class="rk-footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="operations.html">Operations</a></li>
+                        <li><a href="geology.html">Geology</a></li>
+                        <li><a href="sustainability.html">Sustainability</a></li>
+                        <li><a href="governance.html">Governance</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Corporate Column -->
+                <div>
+                    <h3>Corporate</h3>
+                    <address>
+                        <strong>UK Headquarters</strong><br>
+                        123 Corporate Place, Floor 4<br>
+                        London, EC1A 1BB<br>
+                        United Kingdom
+                    </address>
+                    <p><a href="mailto:enquiries@rklm.com"
+                            style="color: var(--rk-footer-text); text-decoration: none;">enquiries@rklm.com</a></p>
+                    <p style="margin-top: 1rem;">Operating Regions: West Africa, Central Africa, South America.</p>
+                </div>
+
+            </div>
+
+            <!-- Legal Bar -->
+            <div class="rk-footer-bottom">
+                <div class="rk-disclaimer">
+                    Information presented on this website is provided for corporate and informational purposes only and
+                    does not constitute an offer of securities or a solicitation to the public. Project information is
+                    indicative and subject to ongoing technical assessment.
+                </div>
+                <div class="rk-copyright">
+                    &copy; <span id="rk-current-year"></span> Royal Kings Lode Mining. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==============================================
+         HEADER JAVASCRIPT
+         ============================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            const header = document.getElementById('rk-header');
+            const toggleBtn = document.getElementById('rk-mobile-toggle');
+            const mobileMenu = document.getElementById('rk-mobile-menu');
+            const overlay = document.getElementById('rk-mobile-overlay');
+            const body = document.body;
+            const yearSpan = document.getElementById('rk-current-year');
+            const navLinks = document.querySelectorAll('.rk-nav-link');
+
+            const scrollConfig = {
+                compactThreshold: 50,
+                hideThreshold: 200,
+            };
+
+            if (yearSpan) {
+                yearSpan.textContent = new Date().getFullYear();
+            }
+
+            function setActiveLocation() {
+                const currentPath = window.location.pathname;
+                const filename = currentPath.split('/').pop() || 'index.html';
+
+                navLinks.forEach(link => {
+                    link.removeAttribute('aria-current');
+                    const route = link.getAttribute('href') || link.getAttribute('data-route');
+                    if (route && (route === filename || route.includes(filename))) {
+                        link.setAttribute('aria-current', 'page');
+                    }
+                });
+            }
+
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            function updateHeader() {
+                const currentScrollY = window.scrollY;
+
+                if (currentScrollY > scrollConfig.compactThreshold) {
+                    header.classList.add('is-scrolled');
+                } else {
+                    header.classList.remove('is-scrolled');
+                    header.classList.remove('is-hidden');
+                }
+
+                if (currentScrollY > scrollConfig.hideThreshold && !body.classList.contains('rk-menu-open')) {
+                    if (currentScrollY > lastScrollY) {
+                        header.classList.add('is-hidden');
+                    } else if (currentScrollY < lastScrollY - 5) {
+                        header.classList.remove('is-hidden');
+                    }
+                }
+
+                lastScrollY = currentScrollY;
+                ticking = false;
+            }
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(updateHeader);
+                    ticking = true;
+                }
+            });
+
+            function getFocusable() {
+                return mobileMenu.querySelectorAll('a[href], button:not([disabled])');
+            }
+
+            let firstFocusable, lastFocusable;
+
+            function setFocusTrap() {
+                const focusableEls = getFocusable();
+                if (focusableEls.length > 0) {
+                    firstFocusable = focusableEls[0];
+                    lastFocusable = focusableEls[focusableEls.length - 1];
+                }
+            }
+
+            function handleKeydown(e) {
+                if (e.key === 'Escape') {
+                    closeMenu();
+                    return;
+                }
+                if (e.key === 'Tab') {
+                    if (e.shiftKey) {
+                        if (document.activeElement === firstFocusable || document.activeElement === toggleBtn) {
+                            e.preventDefault();
+                            lastFocusable.focus();
+                        }
+                    } else {
+                        if (document.activeElement === lastFocusable) {
+                            e.preventDefault();
+                            toggleBtn.focus();
+                        }
+                    }
+                }
+            }
+
+            function toggleMenu() {
+                if (body.classList.contains('rk-menu-open')) {
+                    closeMenu();
+                } else {
+                    openMenu();
+                }
+            }
+
+            function openMenu() {
+                body.classList.add('rk-menu-open');
+                body.classList.add('rk-scroll-locked');
+                toggleBtn.setAttribute('aria-expanded', 'true');
+                header.classList.add('is-scrolled');
+                header.classList.remove('is-hidden');
+
+                setFocusTrap();
+                mobileMenu.addEventListener('keydown', handleKeydown);
+                toggleBtn.addEventListener('keydown', handleKeydown);
+
+                setTimeout(() => {
+                    if (firstFocusable) firstFocusable.focus();
+                }, 100);
+            }
+
+            function closeMenu() {
+                body.classList.remove('rk-menu-open');
+                body.classList.remove('rk-scroll-locked');
+                toggleBtn.setAttribute('aria-expanded', 'false');
+
+                if (window.scrollY <= scrollConfig.compactThreshold) {
+                    header.classList.remove('is-scrolled');
+                }
+
+                mobileMenu.removeEventListener('keydown', handleKeydown);
+                toggleBtn.removeEventListener('keydown', handleKeydown);
+
+                toggleBtn.focus();
+            }
+
+            if (toggleBtn) toggleBtn.addEventListener('click', toggleMenu);
+            if (overlay) overlay.addEventListener('click', closeMenu);
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    setTimeout(closeMenu, 150);
+                });
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                setActiveLocation();
+                if (window.scrollY > scrollConfig.compactThreshold) {
+                    header.classList.add('is-scrolled');
+                }
+
+                // Intersection Observer for scroll animations
+                const observerOptions = {
+                    root: null,
+                    rootMargin: '0px',
+                    threshold: 0.15
+                };
+
+                const observer = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, observerOptions);
+
+                const revealElements = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-scale');
+                revealElements.forEach(el => observer.observe(el));
+            });
+        })();
+    </script>
+</body>
+
+</html>
