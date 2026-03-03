@@ -807,14 +807,16 @@
         /* 1. Hero Section */
         .hero {
             position: relative;
-            min-height: 100vh;
+            min-height: auto;
             display: flex;
             align-items: center;
             background-color: var(--c-charcoal);
             background-image: url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=2674&auto=format&fit=crop');
             background-size: cover;
             background-position: center;
-            padding-top: var(--rk-header-h-default);
+            padding-top: calc(var(--rk-header-h-default) + clamp(28px, 4vw, 64px));
+            padding-bottom: clamp(28px, 4vw, 64px);
+            margin-bottom: clamp(16px, 2vw, 28px);
         }
 
         .hero::before {
@@ -836,15 +838,14 @@
         }
 
         .hero h1 {
-            font-size: clamp(3rem, 6vw, 4.5rem);
+            font-size: clamp(24px, 3vw, 38px);
             color: var(--c-white);
-            margin-bottom: 1.5rem;
-            line-height: 1.1;
-            font-weight: 600;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
         }
 
         .hero p {
-            font-size: clamp(1.125rem, 2vw, 1.35rem);
             color: var(--c-white);
             margin: 0 auto 2.5rem auto;
             max-width: 700px;
@@ -925,11 +926,8 @@
         <div class="container">
             <div class="hero-content">
                 <h1 class="reveal-up">Responsible Gold Mining for Sustainable Development</h1>
-                <p class="reveal-up delay-100">Royal Kings Lode Mining is a UK-headquartered mining company advancing
-                    environmentally responsible
-                    gold and strategic mineral development in Nigeria. Our operations are guided by disciplined
-                    governance, long-term environmental stewardship, and alignment with global sustainability
-                    frameworks.</p>
+                <p class="reveal-up delay-100">Royal Kings Lode Mining is advancing responsible gold and strategic
+                    mineral development in Nigeria, guided by disciplined governance and environmental stewardship.</p>
 
                 <div class="btn-group reveal-up delay-200" style="justify-content: center;">
                     <a href="operations.html" class="btn btn-gold">Explore Our Operations</a>
@@ -941,17 +939,30 @@
 
     <!-- SECTION 2 — OUR PURPOSE -->
     <section class="bg-offwhite">
-        <div class="container max-w-prose">
-            <div class="gold-line reveal-scale"></div>
-            <h2 class="reveal-up">Mining With Responsibility at the Core</h2>
+        <div class="container">
+            <div class="text-grid" style="align-items: center;">
+                <div class="reveal-left">
+                    <div class="gold-line reveal-scale"></div>
+                    <h2 class="reveal-up">Mining With Responsibility at the Core</h2>
 
-            <div class="purpose-section reveal-up delay-100">
-                <p>Royal Kings Lode Mining was established to unlock Nigeria’s mineral potential through a structured,
-                    sustainability-first development model. We believe mining must create long-term economic value while
-                    protecting ecosystems, supporting communities, and strengthening institutional governance.</p>
-                <p>Our purpose extends beyond extraction. We are building an integrated development platform that aligns
-                    mineral resource development with responsible environmental management and measurable social impact.
-                </p>
+                    <div class="purpose-section reveal-up delay-100">
+                        <p>Royal Kings Lode Mining was established to unlock Nigeria’s mineral potential through a
+                            structured,
+                            sustainability-first development model. We believe mining must create long-term economic
+                            value while
+                            protecting ecosystems, supporting communities, and strengthening institutional governance.
+                        </p>
+                        <p>Our purpose extends beyond extraction. We are building an integrated development platform
+                            that aligns
+                            mineral resource development with responsible environmental management and measurable social
+                            impact.
+                        </p>
+                    </div>
+                </div>
+                <div class="reveal-right">
+                    <img src="home_section_purpose.png" alt="Mining With Responsibility"
+                        style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                </div>
             </div>
         </div>
     </section>
@@ -997,12 +1008,11 @@
                     <p>We prioritize minimizing ecological footprint while maximizing long-term land value restoration.
                     </p>
 
-                    <div class="mt-8">
+                    <div class="mt-8 mb-8">
                         <a href="operations.html" class="btn btn-outline-white">View Operations & Environmental
                             Approach</a>
                     </div>
-                </div>
-                <div class="reveal-up delay-200">
+
                     <p style="color: var(--c-white);">Operational commitments include:</p>
                     <ul class="bullet-list">
                         <li>Structured environmental impact assessments</li>
@@ -1012,7 +1022,20 @@
                         <li>Compliance with local and international environmental regulations</li>
                     </ul>
                 </div>
+                <div class="reveal-up delay-200" style="display: flex; align-items: center;">
+                    <img src="home_section_operations.png" alt="Operations"
+                        style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                </div>
+                <p style="color: var(--c-white);">Operational commitments include:</p>
+                <ul class="bullet-list">
+                    <li>Structured environmental impact assessments</li>
+                    <li>Water resource protection and controlled usage systems</li>
+                    <li>Progressive land rehabilitation and reclamation planning</li>
+                    <li>Mechanized processes designed to reduce environmental disturbance</li>
+                    <li>Compliance with local and international environmental regulations</li>
+                </ul>
             </div>
+        </div>
         </div>
     </section>
 
@@ -1026,9 +1049,8 @@
                     <p>Sustainable mining requires meaningful community engagement.</p>
                     <p>We believe mineral development must translate into tangible socioeconomic progress for host
                         communities.</p>
-                </div>
-                <div class="reveal-right">
-                    <p>RKLM invests in:</p>
+
+                    <p style="margin-top: 2rem;">RKLM invests in:</p>
                     <ul class="bullet-list">
                         <li>Local employment and skills development</li>
                         <li>Community consultation frameworks</li>
@@ -1037,36 +1059,51 @@
                         <li>Safe and inclusive working environments</li>
                     </ul>
                 </div>
+                <div class="reveal-right" style="display: flex; align-items: center;">
+                    <img src="home_section_community.png" alt="Community Empowerment"
+                        style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                </div>
             </div>
         </div>
     </section>
 
     <!-- SECTION 6 — GOVERNANCE & ETHICAL FRAMEWORK -->
     <section class="bg-offwhite">
-        <div class="container max-w-prose">
-            <div class="gold-line reveal-scale"></div>
-            <h2 class="reveal-up">Governance-Driven Development</h2>
+        <div class="container">
+            <div class="text-grid" style="align-items: center;">
+                <div class="reveal-left">
+                    <div class="gold-line reveal-scale"></div>
+                    <h2 class="reveal-up">Governance-Driven Development</h2>
 
-            <p class="reveal-up delay-100">Royal Kings Lode Mining operates under structured governance oversight
-                aligned with UK corporate
-                standards and Nigerian regulatory frameworks.</p>
+                    <p class="reveal-up delay-100">Royal Kings Lode Mining operates under structured governance
+                        oversight
+                        aligned with UK corporate
+                        standards and Nigerian regulatory frameworks.</p>
 
-            <p class="reveal-up delay-200" style="color: var(--c-charcoal); margin-top: 2rem;">Our governance principles
-                include:</p>
-            <ul class="bullet-list reveal-up delay-200">
-                <li>Regulatory compliance across all jurisdictions</li>
-                <li>Transparent operational reporting</li>
-                <li>Ethical supply chain considerations</li>
-                <li>Risk management and oversight systems</li>
-                <li>Long-term operational accountability</li>
-            </ul>
+                    <p class="reveal-up delay-200" style="color: var(--c-charcoal); margin-top: 2rem;">Our governance
+                        principles
+                        include:</p>
+                    <ul class="bullet-list reveal-up delay-200">
+                        <li>Regulatory compliance across all jurisdictions</li>
+                        <li>Transparent operational reporting</li>
+                        <li>Ethical supply chain considerations</li>
+                        <li>Risk management and oversight systems</li>
+                        <li>Long-term operational accountability</li>
+                    </ul>
 
-            <p class="reveal-up delay-300" style="margin-top: 2rem;">We recognize that strong governance is central to
-                environmental protection,
-                investor confidence, and community trust.</p>
+                    <p class="reveal-up delay-300" style="margin-top: 2rem;">We recognize that strong governance is
+                        central to
+                        environmental protection,
+                        investor confidence, and community trust.</p>
 
-            <div class="mt-8 reveal-up delay-400">
-                <a href="governance.html" class="btn btn-primary">Learn More About Our Governance</a>
+                    <div class="mt-8 reveal-up delay-400">
+                        <a href="governance.html" class="btn btn-primary">Learn More About Our Governance</a>
+                    </div>
+                </div>
+                <div class="reveal-right">
+                    <img src="home_section_governance.png" alt="Governance"
+                        style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                </div>
             </div>
         </div>
     </section>

@@ -807,14 +807,16 @@
         /* 1. Hero Section */
         .hero {
             position: relative;
-            min-height: 100vh;
+            min-height: auto;
             display: flex;
             align-items: center;
             background-color: var(--c-charcoal);
             background-image: url('geology_hero_1772474040059.png');
             background-size: cover;
             background-position: center;
-            padding-top: var(--rk-header-h-default);
+            padding-top: calc(var(--rk-header-h-default) + clamp(28px, 4vw, 64px));
+            padding-bottom: clamp(28px, 4vw, 64px);
+            margin-bottom: clamp(16px, 2vw, 28px);
         }
 
         .hero::before {
@@ -830,21 +832,20 @@
         .hero-content {
             position: relative;
             z-index: 10;
-            max-width: 800px;
+            max-width: 1000px;
             margin: 0 auto;
             text-align: center;
         }
 
         .hero h1 {
-            font-size: clamp(3rem, 6vw, 4.5rem);
+            font-size: clamp(24px, 3vw, 38px);
             color: var(--c-white);
-            margin-bottom: 1.5rem;
-            line-height: 1.1;
-            font-weight: 600;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
         }
 
         .hero p {
-            font-size: clamp(1.125rem, 2vw, 1.35rem);
             color: var(--c-white);
             margin: 0 auto 2.5rem auto;
             max-width: 700px;
@@ -926,8 +927,8 @@
             <div class="hero-content">
                 <h1 class="reveal-up">Geology & Resource Profile</h1>
                 <p class="reveal-up delay-100">Royal Kings Lode Mining’s operations are positioned within a gold-bearing
-                    geological corridor in Osun State, Nigeria. Our geological framework integrates structured
-                    assessment, modelling, and phased development planning.</p>
+                    geological corridor in Osun State, Nigeria, supported by structured assessment and phased
+                    development planning.</p>
 
                 <div class="btn-group reveal-up delay-200 mt-8" style="justify-content: center;">
                     <a href="operations.html" class="btn btn-gold">View Operations</a>
@@ -959,9 +960,8 @@
                 </div>
             </div>
 
-            <div class="reveal-up delay-200 mt-8" style="width: 100%;"><img
-                    src="https://images.unsplash.com/photo-1525010629739-1bc4ecf2dce1?q=80&w=1200&auto=format&fit=crop"
-                    alt="Corporate Detail"
+            <div class="reveal-up delay-200 mt-8" style="width: 100%;"><img src="geology_section_setting.png"
+                    alt="Geological Setting"
                     style="width: 100%; height: auto; max-height: 450px; object-fit: cover; border-radius: 4px; box-shadow: var(--rk-shadow-md);">
             </div>
         </div>
@@ -978,9 +978,8 @@
                         The terrain presents both alluvial surface systems and underlying bedrock formations.</p>
                     <p style="margin-top: 1.5rem; color: var(--c-charcoal); font-weight: 500;">The license structure
                         provides continuity for systematic geological refinement.</p>
-                </div>
-                <div class="reveal-right delay-200">
-                    <p>Key characteristics include:</p>
+
+                    <p style="margin-top: 2rem;">Key characteristics include:</p>
                     <ul class="bullet-list">
                         <li>Near-surface mineralization in select zones</li>
                         <li>Multiple structural trends across the license area</li>
@@ -988,41 +987,53 @@
                         <li>Long-tenure license framework supporting long-term geological evaluation</li>
                     </ul>
                 </div>
+                <div class="reveal-right delay-200" style="display: flex; align-items: center;">
+                    <img src="geology_section_terrain.png" alt="Licence Terrain"
+                        style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                </div>
             </div>
         </div>
     </section>
 
     <!-- SECTION 4 — MINERAL SYSTEMS -->
     <section class="bg-charcoal">
-        <div class="container max-w-prose">
-            <div class="gold-line reveal-scale"></div>
-            <h2 class="reveal-up">Alluvial and Bedrock Gold Systems</h2>
+        <div class="container">
+            <div class="text-grid">
+                <div class="reveal-up">
+                    <div class="gold-line reveal-scale"></div>
+                    <h2>Alluvial and Bedrock Gold Systems</h2>
 
-            <p class="reveal-up delay-100" style="color: var(--c-white); margin-bottom: 2rem;">The geological profile
-                encompasses two primary mineral systems:</p>
+                    <p class="delay-100" style="color: var(--c-white); margin-bottom: 2rem;">The geological profile
+                        encompasses two primary mineral systems:</p>
 
-            <div class="text-grid reveal-up delay-200">
-                <div>
-                    <h3 style="color: var(--c-gold); margin-bottom: 1rem; font-size: 1.25rem;">Alluvial Deposits</h3>
-                    <ul class="bullet-list" style="color: var(--c-gray-200);">
-                        <li>Shallow mineralized material located in stream channels and surface zones</li>
-                        <li>Gravity-recoverable gold potential</li>
-                        <li>Suitable for mechanized surface extraction methods</li>
-                    </ul>
+                    <div style="margin-bottom: 1.5rem;">
+                        <h3 style="color: var(--c-gold); margin-bottom: 1rem; font-size: 1.25rem;">Alluvial Deposits
+                        </h3>
+                        <ul class="bullet-list" style="color: var(--c-gray-200);">
+                            <li>Shallow mineralized material located in stream channels and surface zones</li>
+                            <li>Gravity-recoverable gold potential</li>
+                            <li>Suitable for mechanized surface extraction methods</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--c-gold); margin-bottom: 1rem; font-size: 1.25rem;">Bedrock
+                            Mineralization
+                        </h3>
+                        <ul class="bullet-list" style="color: var(--c-gray-200);">
+                            <li>Quartz vein-hosted gold systems</li>
+                            <li>Shallow structural formations</li>
+                            <li>Drill-targeted zones for structured resource evaluation</li>
+                        </ul>
+                    </div>
+
+                    <p class="delay-300" style="margin-top: 2rem; color: var(--c-gray-200);">RKLM applies phased
+                        evaluation methods to responsibly assess mineral continuity and grade distribution.</p>
                 </div>
-                <div>
-                    <h3 style="color: var(--c-gold); margin-bottom: 1rem; font-size: 1.25rem;">Bedrock Mineralization
-                    </h3>
-                    <ul class="bullet-list" style="color: var(--c-gray-200);">
-                        <li>Quartz vein-hosted gold systems</li>
-                        <li>Shallow structural formations</li>
-                        <li>Drill-targeted zones for structured resource evaluation</li>
-                    </ul>
+                <div class="reveal-up delay-200" style="display: flex; align-items: center;">
+                    <img src="geology_section_systems.png" alt="Mineral Systems"
+                        style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
                 </div>
             </div>
-
-            <p class="reveal-up delay-300" style="margin-top: 2rem; color: var(--c-gray-200);">RKLM applies phased
-                evaluation methods to responsibly assess mineral continuity and grade distribution.</p>
         </div>
     </section>
 
@@ -1037,11 +1048,10 @@
                     <p>All exploration activities are conducted in alignment with regulatory requirements and
                         environmental oversight.</p>
 
-                    <div class="mt-8">
+                    <div class="mt-8 mb-8">
                         <a href="operations.html" class="btn btn-primary">Learn About Our Development Framework</a>
                     </div>
-                </div>
-                <div class="reveal-right delay-200">
+
                     <p>Assessment methodologies include:</p>
                     <ul class="bullet-list">
                         <li>Aeromagnetic data analysis</li>
@@ -1050,6 +1060,10 @@
                         <li>Structural modelling</li>
                         <li>Drill-targeting for phased evaluation</li>
                     </ul>
+                </div>
+                <div class="reveal-right delay-200" style="display: flex; align-items: center;">
+                    <img src="geology_section_exploration.png" alt="Geological Evaluation"
+                        style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
                 </div>
             </div>
         </div>
@@ -1086,15 +1100,18 @@
                     <p>Geological evaluation at RKLM is integrated with environmental planning from inception.</p>
                     <p style="margin-top: 1.5rem; color: var(--c-white); font-weight: 500;">We recognize that
                         responsible geological assessment is foundational to sustainable mineral development.</p>
-                </div>
-                <div class="reveal-right delay-200">
-                    <p style="color: var(--c-white);">Our approach includes:</p>
+
+                    <p style="color: var(--c-white); margin-top: 2rem;">Our approach includes:</p>
                     <ul class="bullet-list">
                         <li>Minimizing surface disturbance during exploration</li>
                         <li>Controlled drilling and sampling programs</li>
                         <li>Water and land protection protocols</li>
                         <li>Progressive rehabilitation planning during exploration phases</li>
                     </ul>
+                </div>
+                <div class="reveal-right delay-200" style="display: flex; align-items: center;">
+                    <img src="geology_section_environment.png" alt="Environmental Integration"
+                        style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
                 </div>
             </div>
         </div>
