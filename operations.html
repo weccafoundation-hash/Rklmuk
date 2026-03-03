@@ -856,11 +856,9 @@
     <header class="rk-header rk-component" id="rk-header">
         <div class="rk-header-inner">
             <!-- Logo -->
-            <a href="index.html" class="rk-logo" aria-label="Royal Kings Lode Mining Homepage">
-                <svg class="rk-logo-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 2L2 22h20L12 2zM12 7l6 12H6l6-12z" />
-                </svg>
-                <div class="rk-logo-text">RKLM<span>.</span></div>
+            <a href="index.html" class="rk-logo" aria-label="Royal Kings Lode Mining Homepage"
+                style="display: flex; align-items: center;">
+                <img src="logo.png" alt="RKLM Logo" style="height: 92px; width: auto; max-height: none;">
             </a>
 
             <!-- Desktop Navigation -->
@@ -1106,8 +1104,9 @@
 
                 <!-- Brand Column -->
                 <div class="rk-footer-brand">
-                    <a href="index.html" class="rk-logo-text" aria-label="Homepage" style="text-decoration: none;">
-                        RKLM<span style="color: var(--rk-gold);">.</span>
+                    <a href="index.html" class="rk-logo-img" aria-label="Homepage"
+                        style="text-decoration: none; display: inline-block; margin-bottom: 1.5rem;">
+                        <img src="logo.png" alt="RKLM Logo" style="height: 110px; width: auto;">
                     </a>
                     <p>A UK-headquartered mining corporation executing disciplined resource development across global
                         jurisdictions.</p>
@@ -1146,9 +1145,7 @@
             <!-- Legal Bar -->
             <div class="rk-footer-bottom">
                 <div class="rk-disclaimer">
-                    Information presented on this website is provided for corporate and informational purposes only and
-                    does not constitute an offer of securities or a solicitation to the public. Project information is
-                    indicative and subject to ongoing technical assessment.
+
                 </div>
                 <div class="rk-copyright">
                     &copy; <span id="rk-current-year"></span> Royal Kings Lode Mining. All rights reserved.
@@ -1332,6 +1329,76 @@
 
                 const revealElements = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-scale');
                 revealElements.forEach(el => observer.observe(el));
+
+                // Advanced UX Interaction: Number Counting Animation
+                const countObserverOptions = {
+                    root: null,
+                    rootMargin: '0px',
+                    threshold: 0.5
+                };
+
+                const countObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const target = entry.target;
+                            let endValueText = target.getAttribute('data-count');
+
+                            if (!endValueText) {
+                                const text = target.textContent.trim();
+                                const numberMatch = text.match(/[\d,.]+/);
+                                if (numberMatch) {
+                                    endValueText = numberMatch[0].replace(/,/g, '');
+                                    target.setAttribute('data-count', endValueText);
+
+                                    if (text.includes('+')) target.setAttribute('data-suffix', '+');
+                                    if (text.includes('%')) target.setAttribute('data-suffix', '%');
+                                    if (text.includes('oz')) target.setAttribute('data-suffix', ' oz');
+                                }
+                            }
+
+                            const endValue = parseFloat(endValueText);
+                            if (isNaN(endValue)) return;
+
+                            const suffix = target.getAttribute('data-suffix') || '';
+                            const prefix = target.getAttribute('data-prefix') || '';
+
+                            const duration = Math.min(2500, Math.max(1500, endValue * 10)); // Dynamic duration based on number size
+                            const frameDuration = 1000 / 60;
+                            const totalFrames = Math.round(duration / frameDuration);
+                            let frame = 0;
+
+                            target.textContent = prefix + '0' + suffix;
+
+                            const countUp = () => {
+                                frame++;
+                                const progress = frame / totalFrames;
+                                const currentCount = endValue * (progress * (2 - progress));
+
+                                let displayValue;
+                                if (Number.isInteger(endValue)) {
+                                    displayValue = Math.round(currentCount).toLocaleString();
+                                } else {
+                                    displayValue = currentCount.toFixed(1).toLocaleString();
+                                }
+
+                                target.textContent = prefix + displayValue + suffix;
+
+                                if (frame < totalFrames) {
+                                    requestAnimationFrame(countUp);
+                                } else {
+                                    target.textContent = prefix + endValue.toLocaleString() + suffix;
+                                }
+                            };
+
+                            requestAnimationFrame(countUp);
+                            observer.unobserve(target);
+                        }
+                    });
+                }, countObserverOptions);
+
+                // Add to specific elements containing numbers
+                const countElements = document.querySelectorAll('.metrics-value, .stat-number');
+                countElements.forEach(el => countObserver.observe(el));
             });
         })();
     </script>

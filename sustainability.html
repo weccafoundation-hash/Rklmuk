@@ -916,11 +916,9 @@
     <header class="rk-header rk-component" id="rk-header">
         <div class="rk-header-inner">
             <!-- Logo -->
-            <a href="index.html" class="rk-logo" aria-label="Royal Kings Lode Mining Homepage">
-                <svg class="rk-logo-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 2L2 22h20L12 2zM12 7l6 12H6l6-12z" />
-                </svg>
-                <div class="rk-logo-text">RKLM<span>.</span></div>
+            <a href="index.html" class="rk-logo" aria-label="Royal Kings Lode Mining Homepage"
+                style="display: flex; align-items: center;">
+                <img src="logo.png" alt="RKLM Logo" style="height: 92px; width: auto; max-height: none;">
             </a>
 
             <!-- Desktop Navigation -->
@@ -988,39 +986,45 @@
     <!-- SECTION 2 — ESG PHILOSOPHY -->
     <section id="esg-philosophy" class="bg-offwhite">
         <div class="container">
-            <div class="max-w-prose mx-auto text-center">
-                <div class="gold-line gold-line-center reveal-scale"></div>
-                <h2 class="reveal-up">A Structured Approach to Responsible Mining</h2>
-                <p class="reveal-up delay-100">RKLM’s sustainability strategy is built on three integrated pillars
-                    supported by measurable planning frameworks, risk controls, and continuous improvement mechanisms.
-                </p>
-                <p class="reveal-up delay-200" style="color: var(--c-charcoal); font-weight: 500; margin-top: 1.5rem;">
-                    Sustainability is not a standalone initiative—it is integrated into operational planning, capital
-                    allocation, and development phases.</p>
-            </div>
+            <div class="text-grid" style="align-items: center;">
+                <div class="reveal-left">
+                    <div class="gold-line"></div>
+                    <h2>A Structured Approach to Responsible Mining</h2>
+                    <p>RKLM’s sustainability strategy is built on three integrated pillars supported by measurable
+                        planning frameworks, risk controls, and continuous improvement mechanisms.</p>
+                    <p style="color: var(--c-charcoal); font-weight: 500; margin-top: 1.5rem;">Sustainability is not a
+                        standalone initiative—it is integrated into operational planning, capital allocation, and
+                        development phases.</p>
 
-            <div class="esg-grid reveal-up delay-300">
-                <div class="esg-card">
-                    <h3>Environmental Stewardship</h3>
-                    <p style="font-size: 1rem; color: var(--c-gray-500); margin-bottom: 0;">Minimizing ecological
-                        footprint, protecting water resources, and executing progressive land rehabilitation.</p>
+                    <div class="esg-grid mt-8" style="display: grid; gap: 1.5rem;">
+                        <div class="esg-card">
+                            <h3 style="font-size: 1.1rem; margin-bottom: 0.25rem;">Environmental Stewardship</h3>
+                            <p
+                                style="font-size: 0.95rem; color: var(--c-gray-500); margin-bottom: 0; line-height: 1.5;">
+                                Minimizing ecological footprint, protecting water resources, and executing progressive
+                                land rehabilitation.</p>
+                        </div>
+                        <div class="esg-card">
+                            <h3 style="font-size: 1.1rem; margin-bottom: 0.25rem;">Social Impact</h3>
+                            <p
+                                style="font-size: 0.95rem; color: var(--c-gray-500); margin-bottom: 0; line-height: 1.5;">
+                                Fostering community-centered development, workforce health and safety, and transparent
+                                engagement.</p>
+                        </div>
+                        <div class="esg-card">
+                            <h3 style="font-size: 1.1rem; margin-bottom: 0.25rem;">Governance & Ethics</h3>
+                            <p
+                                style="font-size: 0.95rem; color: var(--c-gray-500); margin-bottom: 0; line-height: 1.5;">
+                                Ensuring regulatory alignment, ethical oversight, board-level accountability, and strong
+                                risk management.</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="esg-card">
-                    <h3>Social Impact</h3>
-                    <p style="font-size: 1rem; color: var(--c-gray-500); margin-bottom: 0;">Fostering community-centered
-                        development, workforce health and safety, and transparent engagement.</p>
-                </div>
-                <div class="esg-card">
-                    <h3>Governance & Ethics</h3>
-                    <p style="font-size: 1rem; color: var(--c-gray-500); margin-bottom: 0;">Ensuring regulatory
-                        alignment, ethical oversight, board-level accountability, and strong risk management.</p>
-                </div>
-            </div>
 
-            <div class="reveal-up delay-200 mt-8" style="width: 100%;"><img
-                    src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?q=80&w=1200&auto=format&fit=crop"
-                    alt="Corporate Detail"
-                    style="width: 100%; height: auto; max-height: 450px; object-fit: cover; border-radius: 4px; box-shadow: var(--rk-shadow-md);">
+                <div class="reveal-right delay-200 h-100">
+                    <img src="sustainability_section_philosophy.png" alt="Corporate Detail"
+                        style="width: 100%; height: 100%; min-height: 500px; object-fit: cover; border-radius: 4px; box-shadow: var(--rk-shadow-md);">
+                </div>
             </div>
         </div>
     </section>
@@ -1065,30 +1069,22 @@
     <!-- SECTION 4 — SOCIAL RESPONSIBILITY (S) -->
     <section class="bg-charcoal">
         <div class="container">
-            <div class="text-grid">
-                <div class="reveal-up">
+            <div class="text-grid" style="align-items: center;">
+                <div class="reveal-left delay-200 h-100" style="order: -1;">
+                    <img src="sustainability_section_community.png" alt="Community Development"
+                        style="width: 100%; height: 100%; min-height: 500px; object-fit: cover; border-radius: 4px; box-shadow: var(--rk-shadow-md);">
+                </div>
+
+                <div class="reveal-right">
                     <div class="gold-line"></div>
-                    <h2>Community-Centered Development</h2>
-                    <p>RKLM recognizes that sustainable mining must deliver measurable benefits to host communities.</p>
+                    <h2 style="color: var(--c-white);">Community-Centered Development</h2>
+                    <p style="color: var(--c-gray-200);">RKLM recognizes that sustainable mining must deliver measurable
+                        benefits to host communities.</p>
                     <p style="margin-top: 1.5rem; color: var(--c-white); font-weight: 500;">Community engagement
                         strategies are integrated into operational planning to ensure long-term socioeconomic benefit.
                     </p>
 
-                    <div class="metrics-box reveal-up delay-200"
-                        style="background-color: var(--c-charcoal-light); border-color: var(--c-gold);">
-                        <h4 style="color: var(--c-white);">SDG Alignment (Social Focus)</h4>
-                        <ul class="bullet-list" style="margin-bottom: 0;">
-                            <li style="font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--c-gray-200);">SDG 8 –
-                                Decent Work & Economic Growth</li>
-                            <li style="font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--c-gray-200);">SDG 9 –
-                                Industry, Innovation & Infrastructure</li>
-                            <li style="font-size: 0.95rem; margin-bottom: 0; color: var(--c-gray-200);">SDG 3 – Good
-                                Health & Well-being</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="reveal-up delay-200">
-                    <p style="color: var(--c-white);">Social commitments include:</p>
+                    <p style="color: var(--c-white); margin-top: 2rem;">Social commitments include:</p>
                     <ul class="bullet-list">
                         <li>Local employment and workforce development programs</li>
                         <li>Structured community consultation and engagement frameworks</li>
@@ -1096,6 +1092,23 @@
                         <li>Health and safety prioritization</li>
                         <li>Transparent stakeholder communication channels</li>
                     </ul>
+
+                    <div class="metrics-box reveal-up delay-200 mt-8"
+                        style="background-color: var(--c-charcoal-light); border-left: 3px solid var(--c-gold); padding: 1.5rem; border-radius: 4px;">
+                        <h4 style="color: var(--c-white); font-size: 1.1rem; margin-bottom: 0.75rem;">SDG Alignment
+                            (Social Focus)</h4>
+                        <ul class="bullet-list" style="margin-bottom: 0;">
+                            <li
+                                style="font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--c-gray-200); padding-left: 1rem;">
+                                SDG 8 – Decent Work & Economic Growth</li>
+                            <li
+                                style="font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--c-gray-200); padding-left: 1rem;">
+                                SDG 9 – Industry, Innovation & Infrastructure</li>
+                            <li
+                                style="font-size: 0.95rem; margin-bottom: 0; color: var(--c-gray-200); padding-left: 1rem;">
+                                SDG 3 – Good Health & Well-being</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1104,25 +1117,29 @@
     <!-- SECTION 5 — GOVERNANCE & ETHICS (G) -->
     <section class="bg-offwhite">
         <div class="container">
-            <div class="text-grid">
+            <div class="text-grid" style="align-items: center;">
                 <div class="reveal-left">
                     <div class="gold-line"></div>
                     <h2>Governance-Led Sustainability</h2>
                     <p>RKLM operates within structured governance frameworks aligned with UK corporate oversight
                         standards and Nigerian regulatory requirements.</p>
 
-                    <div class="metrics-box reveal-up delay-200">
-                        <h4>Governance Metrics Framework</h4>
+                    <div class="metrics-box reveal-up delay-200 mt-6"
+                        style="background-color: var(--c-white); padding: 1.5rem; border-radius: 4px; box-shadow: var(--rk-shadow-sm);">
+                        <h4 style="margin-bottom: 0.75rem; color: var(--c-charcoal);">Governance Metrics Framework</h4>
                         <ul class="bullet-list" style="margin-bottom: 0; font-size: 0.95rem;">
-                            <li style="font-size: 0.95rem; margin-bottom: 0.5rem;">Compliance audit tracking</li>
-                            <li style="font-size: 0.95rem; margin-bottom: 0.5rem;">Regulatory reporting timeliness</li>
-                            <li style="font-size: 0.95rem; margin-bottom: 0.5rem;">Safety incident monitoring</li>
-                            <li style="font-size: 0.95rem; margin-bottom: 0;">Board-level ESG review cycles</li>
+                            <li style="font-size: 0.95rem; margin-bottom: 0.5rem; padding-left: 1rem;">Compliance audit
+                                tracking</li>
+                            <li style="font-size: 0.95rem; margin-bottom: 0.5rem; padding-left: 1rem;">Regulatory
+                                reporting timeliness</li>
+                            <li style="font-size: 0.95rem; margin-bottom: 0.5rem; padding-left: 1rem;">Safety incident
+                                monitoring</li>
+                            <li style="font-size: 0.95rem; margin-bottom: 0; padding-left: 1rem;">Board-level ESG review
+                                cycles</li>
                         </ul>
                     </div>
-                </div>
-                <div class="reveal-right delay-200">
-                    <p>Governance commitments include:</p>
+
+                    <p style="margin-top: 2rem;">Governance commitments include:</p>
                     <ul class="bullet-list">
                         <li>Regulatory compliance across all operational jurisdictions</li>
                         <li>Risk management and internal control systems</li>
@@ -1131,58 +1148,82 @@
                         <li>Board-level accountability for ESG oversight</li>
                     </ul>
                 </div>
+
+                <div class="reveal-right delay-200 h-100">
+                    <img src="sustainability_section_governance.png" alt="Governance & Ethics"
+                        style="width: 100%; height: 100%; min-height: 500px; object-fit: cover; border-radius: 4px; box-shadow: var(--rk-shadow-md);">
+                </div>
             </div>
         </div>
     </section>
 
     <!-- SECTION 6 — SDG ALIGNMENT & GLOBAL FRAMEWORKS -->
     <section>
-        <div class="container max-w-prose">
-            <div class="gold-line reveal-scale"></div>
-            <h2 class="reveal-up">Alignment with Global Sustainability Goals</h2>
+        <div class="container">
+            <div class="text-grid" style="align-items: center;">
+                <div class="reveal-left delay-200 h-100" style="order: -1;">
+                    <img src="sustainability_section_sdg.png" alt="SDG Alignment"
+                        style="width: 100%; height: 100%; min-height: 500px; object-fit: cover; border-radius: 4px; box-shadow: var(--rk-shadow-md);">
+                </div>
 
-            <p class="reveal-up delay-100">RKLM aligns its operational philosophy with selected United Nations
-                Sustainable Development Goals (SDGs).</p>
+                <div class="reveal-right">
+                    <div class="gold-line"></div>
+                    <h2>Alignment with Global Sustainability Goals</h2>
 
-            <ul class="bullet-list reveal-up delay-200" style="margin-top: 2rem;">
-                <li style="font-weight: 500; font-size: 1.15rem;">SDG 8 – Decent Work & Economic Growth</li>
-                <li style="font-weight: 500; font-size: 1.15rem;">SDG 9 – Industry, Innovation & Infrastructure</li>
-                <li style="font-weight: 500; font-size: 1.15rem;">SDG 12 – Responsible Consumption & Production</li>
-                <li style="font-weight: 500; font-size: 1.15rem;">SDG 13 – Climate Action</li>
-                <li style="font-weight: 500; font-size: 1.15rem;">SDG 15 – Life on Land</li>
-            </ul>
+                    <p>RKLM aligns its operational philosophy with selected United Nations
+                        Sustainable Development Goals (SDGs).</p>
 
-            <p class="reveal-up delay-300" style="margin-top: 2rem; color: var(--c-charcoal); font-weight: 500;">Our
-                sustainability roadmap supports responsible mineral extraction while contributing to broader economic
-                resilience and environmental protection.</p>
+                    <ul class="bullet-list" style="margin-top: 2rem;">
+                        <li style="font-weight: 500; font-size: 1.15rem;">SDG 8 – Decent Work & Economic Growth</li>
+                        <li style="font-weight: 500; font-size: 1.15rem;">SDG 9 – Industry, Innovation & Infrastructure
+                        </li>
+                        <li style="font-weight: 500; font-size: 1.15rem;">SDG 12 – Responsible Consumption & Production
+                        </li>
+                        <li style="font-weight: 500; font-size: 1.15rem;">SDG 13 – Climate Action</li>
+                        <li style="font-weight: 500; font-size: 1.15rem;">SDG 15 – Life on Land</li>
+                    </ul>
 
-            <p class="reveal-up delay-400" style="margin-top: 1.5rem;">The company continues to evaluate integration
-                with internationally recognized sustainability reporting frameworks where applicable.</p>
+                    <p style="margin-top: 2rem; color: var(--c-charcoal); font-weight: 500;">Our
+                        sustainability roadmap supports responsible mineral extraction while contributing to broader
+                        economic
+                        resilience and environmental protection.</p>
+
+                    <p style="margin-top: 1.5rem;">The company continues to evaluate integration
+                        with internationally recognized sustainability reporting frameworks where applicable.</p>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- SECTION 7 — LONG-TERM SUSTAINABILITY ROADMAP -->
     <section class="bg-charcoal">
-        <div class="container max-w-prose">
-            <div class="text-center mx-auto mb-8">
-                <div class="gold-line gold-line-center reveal-scale"></div>
-                <h2 class="reveal-up">Building a Sustainable Mining Legacy</h2>
+        <div class="container">
+            <div class="text-grid" style="align-items: center;">
+                <div class="reveal-left">
+                    <div class="gold-line"></div>
+                    <h2 style="color: var(--c-white);">Building a Sustainable Mining Legacy</h2>
+
+                    <p style="color: var(--c-white); margin-bottom: 2rem;">RKLM’s
+                        long-term sustainability roadmap integrates:</p>
+
+                    <ul class="bullet-list">
+                        <li>Progressive environmental restoration</li>
+                        <li>Continuous ESG performance improvement</li>
+                        <li>Renewable energy integration exploration</li>
+                        <li>Community partnership expansion</li>
+                        <li>Transparent governance reporting</li>
+                    </ul>
+
+                    <p style="margin-top: 2rem; color: var(--c-gray-200);">
+                        Sustainability objectives are reviewed periodically to ensure alignment with operational growth,
+                        regulatory standards, and environmental responsibility.</p>
+                </div>
+
+                <div class="reveal-right delay-200 h-100">
+                    <img src="sustainability_section_roadmap.png" alt="Sustainability Roadmap"
+                        style="width: 100%; height: 100%; min-height: 500px; object-fit: cover; border-radius: 4px; box-shadow: var(--rk-shadow-md);">
+                </div>
             </div>
-
-            <p class="reveal-up delay-100 text-center" style="color: var(--c-white); margin-bottom: 2rem;">RKLM’s
-                long-term sustainability roadmap integrates:</p>
-
-            <ul class="bullet-list reveal-up delay-200">
-                <li>Progressive environmental restoration</li>
-                <li>Continuous ESG performance improvement</li>
-                <li>Renewable energy integration exploration</li>
-                <li>Community partnership expansion</li>
-                <li>Transparent governance reporting</li>
-            </ul>
-
-            <p class="reveal-up delay-300 text-center" style="margin-top: 2rem; color: var(--c-gray-200);">
-                Sustainability objectives are reviewed periodically to ensure alignment with operational growth,
-                regulatory standards, and environmental responsibility.</p>
         </div>
     </section>
 
@@ -1207,8 +1248,9 @@
 
                 <!-- Brand Column -->
                 <div class="rk-footer-brand">
-                    <a href="index.html" class="rk-logo-text" aria-label="Homepage" style="text-decoration: none;">
-                        RKLM<span style="color: var(--rk-gold);">.</span>
+                    <a href="index.html" class="rk-logo-img" aria-label="Homepage"
+                        style="text-decoration: none; display: inline-block; margin-bottom: 1.5rem;">
+                        <img src="logo.png" alt="RKLM Logo" style="height: 110px; width: auto;">
                     </a>
                     <p>A UK-headquartered mining corporation executing disciplined resource development across global
                         jurisdictions.</p>
@@ -1247,9 +1289,7 @@
             <!-- Legal Bar -->
             <div class="rk-footer-bottom">
                 <div class="rk-disclaimer">
-                    Information presented on this website is provided for corporate and informational purposes only and
-                    does not constitute an offer of securities or a solicitation to the public. Project information is
-                    indicative and subject to ongoing technical assessment.
+
                 </div>
                 <div class="rk-copyright">
                     &copy; <span id="rk-current-year"></span> Royal Kings Lode Mining. All rights reserved.

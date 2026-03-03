@@ -734,6 +734,104 @@
             margin-top: 2rem;
         }
 
+        /* Executive Leadership Team Styles */
+        .exec-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 900px) {
+            .exec-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .exec-card {
+            background-color: var(--c-white);
+            border-left: 3px solid var(--c-gold);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            display: flex;
+            gap: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-left-color 0.3s ease;
+            height: 100%;
+        }
+
+        .exec-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+            border-left-color: var(--rk-gold-hover);
+        }
+
+        .exec-image {
+            flex-shrink: 0;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--c-offwhite);
+            border: 1px solid var(--c-gray-200);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .exec-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .exec-image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--c-gray-500);
+            font-size: 1.5rem;
+            font-weight: 600;
+            font-family: var(--rk-font);
+        }
+
+        .exec-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .exec-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+            color: var(--c-charcoal);
+        }
+
+        .exec-title {
+            font-size: 0.95rem;
+            color: var(--c-gold);
+            font-weight: 500;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .exec-content p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 0;
+            color: var(--c-gray-500);
+        }
+
+        @media (max-width: 600px) {
+            .exec-card {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 1.5rem;
+            }
+        }
+
 
         /* Structural Elements */
         .gold-line {
@@ -858,11 +956,9 @@
     <header class="rk-header rk-component" id="rk-header">
         <div class="rk-header-inner">
             <!-- Logo -->
-            <a href="index.html" class="rk-logo" aria-label="Royal Kings Lode Mining Homepage">
-                <svg class="rk-logo-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 2L2 22h20L12 2zM12 7l6 12H6l6-12z" />
-                </svg>
-                <div class="rk-logo-text">RKLM<span>.</span></div>
+            <a href="index.html" class="rk-logo" aria-label="Royal Kings Lode Mining Homepage"
+                style="display: flex; align-items: center;">
+                <img src="logo.png" alt="RKLM Logo" style="height: 92px; width: auto; max-height: none;">
             </a>
 
             <!-- Desktop Navigation -->
@@ -929,7 +1025,7 @@
     <!-- SECTION 2 — GOVERNANCE PHILOSOPHY -->
     <section class="bg-offwhite">
         <div class="container">
-            <div class="text-grid">
+            <div class="text-grid" style="align-items: center;">
                 <div class="reveal-left">
                     <div class="gold-line"></div>
                     <h2>Governance-Led Development</h2>
@@ -937,9 +1033,8 @@
                         responsibility, and stakeholder trust.</p>
                     <p style="margin-top: 1.5rem; color: var(--c-charcoal); font-weight: 500;">Governance is integrated
                         into strategic planning, operational management, and sustainability oversight.</p>
-                </div>
-                <div class="reveal-right delay-200">
-                    <p>Our governance philosophy is built on:</p>
+
+                    <p style="margin-top: 2rem;">Our governance philosophy is built on:</p>
                     <ul class="bullet-list">
                         <li>Transparency in operational decision-making</li>
                         <li>Compliance with applicable legal and regulatory frameworks</li>
@@ -948,12 +1043,11 @@
                         <li>Ethical conduct across all operational areas</li>
                     </ul>
                 </div>
-            </div>
 
-            <div class="reveal-up delay-200 mt-8" style="width: 100%;"><img
-                    src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1200&auto=format&fit=crop"
-                    alt="Corporate Detail"
-                    style="width: 100%; height: auto; max-height: 450px; object-fit: cover; border-radius: 4px; box-shadow: var(--rk-shadow-md);">
+                <div class="reveal-right delay-200 h-100">
+                    <img src="governance_section_philosophy.png" alt="Governance Philosophy"
+                        style="width: 100%; height: 100%; min-height: 500px; object-fit: cover; border-radius: 4px; box-shadow: var(--rk-shadow-md);">
+                </div>
             </div>
         </div>
     </section>
@@ -961,8 +1055,13 @@
     <!-- SECTION 3 — BOARD OVERSIGHT & LEADERSHIP -->
     <section>
         <div class="container">
-            <div class="text-grid">
-                <div class="reveal-left">
+            <div class="text-grid" style="align-items: center;">
+                <div class="reveal-left delay-200 h-100" style="order: -1;">
+                    <img src="governance_section_board.png" alt="Board Oversight"
+                        style="width: 100%; height: 100%; min-height: 500px; object-fit: cover; border-radius: 4px; box-shadow: var(--rk-shadow-md);">
+                </div>
+
+                <div class="reveal-right">
                     <div class="gold-line"></div>
                     <h2>Board Structure & Oversight</h2>
                     <p>Royal Kings Lode Mining maintains a structured leadership framework with defined oversight
@@ -970,9 +1069,8 @@
                     <p style="margin-top: 1.5rem; color: var(--c-charcoal); font-weight: 500;">The Board operates with
                         defined governance responsibilities aligned with UK corporate oversight principles and
                         applicable Nigerian regulatory standards.</p>
-                </div>
-                <div class="reveal-right delay-200">
-                    <p>Board-level oversight includes:</p>
+
+                    <p style="margin-top: 2rem;">Board-level oversight includes:</p>
                     <ul class="bullet-list">
                         <li>Strategic direction and long-term planning</li>
                         <li>Risk management supervision</li>
@@ -985,20 +1083,129 @@
         </div>
     </section>
 
-    <!-- SECTION 4 — RISK MANAGEMENT FRAMEWORK -->
+    <!-- SECTION 4 — EXECUTIVE LEADERSHIP TEAM -->
+    <section id="leadership" class="bg-offwhite">
+        <div class="container">
+            <div class="reveal-up text-center max-w-prose mx-auto">
+                <h2>Executive Leadership Team</h2>
+                <div class="gold-line gold-line-center"></div>
+                <p>Royal Kings Lode Mining’s executive leadership team brings global operational experience, technical
+                    expertise, governance discipline, and strategic oversight to the company’s development framework.
+                </p>
+            </div>
+
+            <div class="exec-grid mt-8">
+                <!-- 1) Roland Monzur Sodeinde -->
+                <div class="exec-card reveal-up delay-100">
+                    <div class="exec-image">
+                        <div class="exec-image-placeholder">RS</div>
+                    </div>
+                    <div class="exec-content">
+                        <h3>Roland Monzur Sodeinde</h3>
+                        <span class="exec-title">Chief Executive Officer</span>
+                        <p>A seasoned executive with over 30 years of global leadership experience across IBM, PwC, and
+                            SAP. Roland has led major transformation initiatives across the USA, Europe, Asia, South
+                            America, and Africa. He has worked extensively with international business entities and
+                            African governments, facilitating sustainable development across the continent. His
+                            leadership has attracted significant institutional capital to African growth projects and
+                            supports future-driven African mining development.</p>
+                    </div>
+                </div>
+
+                <!-- 2) Adeneye Shonubi -->
+                <div class="exec-card reveal-up delay-200">
+                    <div class="exec-image">
+                        <div class="exec-image-placeholder">AS</div>
+                    </div>
+                    <div class="exec-content">
+                        <h3>Adeneye Shonubi</h3>
+                        <span class="exec-title">Chief Operating Officer</span>
+                        <p>With over 30 years of experience in Nigeria’s corporate and energy sectors, Adeneye is a
+                            strategic leader with a strong record of turning greenfield infrastructure projects into
+                            operational enterprises. His expertise in delivering shareholder value while supporting
+                            national development goals strengthens RKLM’s operational foundation.</p>
+                    </div>
+                </div>
+
+                <!-- 3) Bjorn Solli -->
+                <div class="exec-card reveal-up delay-300">
+                    <div class="exec-image">
+                        <div class="exec-image-placeholder">BS</div>
+                    </div>
+                    <div class="exec-content">
+                        <h3>Bjorn Solli</h3>
+                        <span class="exec-title">Director of New Markets & Investment</span>
+                        <p>Based in the Netherlands, Bjorn brings more than 30 years of international business
+                            development and operational experience across Africa, Asia, Europe, and Latin America. With
+                            deep access to Asian project funding and a passion for socio-economic development, he
+                            supports the expansion of RKLM’s footprint in high-growth regions.</p>
+                    </div>
+                </div>
+
+                <!-- 4) Gary Ling -->
+                <div class="exec-card reveal-up delay-400">
+                    <div class="exec-image">
+                        <div class="exec-image-placeholder">GL</div>
+                    </div>
+                    <div class="exec-content">
+                        <h3>Gary Ling</h3>
+                        <span class="exec-title">Director Corporate Affairs</span>
+                        <p>Gary is a technology strategist with extensive experience managing high-stakes IT projects
+                            and policy-driven business environments. He oversees digital infrastructure, regulatory
+                            engagement, and strategic communications to ensure operational resilience and alignment with
+                            international standards.</p>
+                    </div>
+                </div>
+
+                <!-- 5) Richard Mullaly -->
+                <div class="exec-card reveal-up delay-100">
+                    <div class="exec-image">
+                        <div class="exec-image-placeholder">RM</div>
+                    </div>
+                    <div class="exec-content">
+                        <h3>Richard Mullaly</h3>
+                        <span class="exec-title">Finance Director</span>
+                        <p>Richard is a fully qualified accountant with over 20 years of experience supporting and
+                            scaling growth companies. He oversees financial governance, internal controls, compliance
+                            discipline, and capital allocation frameworks across the organization.</p>
+                    </div>
+                </div>
+
+                <!-- 6) Dr. Joseph Odumosu -->
+                <div class="exec-card reveal-up delay-200">
+                    <div class="exec-image">
+                        <div class="exec-image-placeholder">JO</div>
+                    </div>
+                    <div class="exec-content">
+                        <h3>Dr. Joseph Odumosu <span
+                                style="font-size: 0.85em; font-weight: normal; color: var(--c-gray-500);">(MSc,
+                                PhD)</span></h3>
+                        <span class="exec-title">Geologist</span>
+                        <p>Dr. Odumosu is one of Nigeria’s leading mining and geomatics experts with over 15 years of
+                            experience. He has served on national committees related to geocentric mapping data in
+                            Nigeria and is a member of professional technical bodies contributing to mining and survey
+                            standards. His reports align with internationally recognized reporting standards and provide
+                            technical depth to RKLM’s geological program.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5 — RISK MANAGEMENT FRAMEWORK -->
     <section class="bg-charcoal">
         <div class="container">
-            <div class="text-grid">
-                <div class="reveal-up">
+            <div class="text-grid" style="align-items: center;">
+                <div class="reveal-left">
                     <div class="gold-line"></div>
-                    <h2>Enterprise Risk Management</h2>
-                    <p>RKLM applies a structured risk management framework designed to identify, evaluate, and mitigate
+                    <h2 style="color: var(--c-white);">Enterprise Risk Management</h2>
+                    <p style="color: var(--c-gray-200);">RKLM applies a structured risk management framework designed to
+                        identify, evaluate, and mitigate
                         operational and strategic risks.</p>
                     <p style="margin-top: 1.5rem; color: var(--c-white); font-weight: 500;">Risk assessments are
                         periodically reviewed, and mitigation strategies are integrated into operational planning.</p>
-                </div>
-                <div class="reveal-up delay-200">
-                    <p style="color: var(--c-white);">Risk oversight areas include:</p>
+
+                    <p style="margin-top: 2rem; color: var(--c-white);">Risk oversight areas include:</p>
                     <ul class="bullet-list">
                         <li>Operational risk</li>
                         <li>Environmental risk</li>
@@ -1008,15 +1215,25 @@
                         <li>Community and social risk</li>
                     </ul>
                 </div>
+
+                <div class="reveal-right delay-200 h-100">
+                    <img src="governance_section_risk.png" alt="Enterprise Risk Management"
+                        style="width: 100%; height: 100%; min-height: 500px; object-fit: cover; border-radius: 4px; box-shadow: var(--rk-shadow-md);">
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 5 — REGULATORY COMPLIANCE -->
+    <!-- SECTION 6 — REGULATORY COMPLIANCE -->
     <section class="bg-offwhite">
         <div class="container">
-            <div class="text-grid">
-                <div class="reveal-left">
+            <div class="text-grid" style="align-items: center;">
+                <div class="reveal-left delay-200 h-100" style="order: -1;">
+                    <img src="governance_section_compliance.png" alt="Regulatory Compliance"
+                        style="width: 100%; height: 100%; min-height: 500px; object-fit: cover; border-radius: 4px; box-shadow: var(--rk-shadow-md);">
+                </div>
+
+                <div class="reveal-right">
                     <div class="gold-line"></div>
                     <h2>Regulatory & Legal Alignment</h2>
                     <p>RKLM operates within applicable mining, environmental, and corporate regulatory frameworks in its
@@ -1024,9 +1241,8 @@
                     <p style="margin-top: 1.5rem; color: var(--c-charcoal); font-weight: 500;">The company maintains
                         structured compliance monitoring processes to ensure adherence to evolving regulatory
                         requirements.</p>
-                </div>
-                <div class="reveal-right delay-200">
-                    <p>Compliance commitments include:</p>
+
+                    <p style="margin-top: 2rem;">Compliance commitments include:</p>
                     <ul class="bullet-list">
                         <li>Adherence to mining license conditions</li>
                         <li>Environmental regulatory compliance</li>
@@ -1039,10 +1255,10 @@
         </div>
     </section>
 
-    <!-- SECTION 6 — AUDIT & INTERNAL CONTROLS -->
+    <!-- SECTION 7 — AUDIT & INTERNAL CONTROLS -->
     <section>
         <div class="container">
-            <div class="text-grid">
+            <div class="text-grid" style="align-items: center;">
                 <div class="reveal-left">
                     <div class="gold-line"></div>
                     <h2>Audit, Oversight & Internal Controls</h2>
@@ -1050,9 +1266,8 @@
                         discipline.</p>
                     <p style="margin-top: 1.5rem; color: var(--c-charcoal); font-weight: 500;">Audit processes support
                         transparency, risk mitigation, and long-term corporate accountability.</p>
-                </div>
-                <div class="reveal-right delay-200">
-                    <p>Key oversight mechanisms include:</p>
+
+                    <p style="margin-top: 2rem;">Key oversight mechanisms include:</p>
                     <ul class="bullet-list">
                         <li>Internal compliance monitoring</li>
                         <li>Financial control processes</li>
@@ -1061,31 +1276,45 @@
                         <li>Periodic review of governance frameworks</li>
                     </ul>
                 </div>
+
+                <div class="reveal-right delay-200 h-100">
+                    <img src="governance_section_audit.png" alt="Audit & Internal Controls"
+                        style="width: 100%; height: 100%; min-height: 500px; object-fit: cover; border-radius: 4px; box-shadow: var(--rk-shadow-md);">
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 7 — ETHICS & ACCOUNTABILITY -->
+    <!-- SECTION 8 — ETHICS & ACCOUNTABILITY -->
     <section class="bg-charcoal">
-        <div class="container max-w-prose">
-            <div class="gold-line reveal-scale"></div>
-            <h2 class="reveal-up">Ethical Conduct & Corporate Responsibility</h2>
+        <div class="container">
+            <div class="text-grid" style="align-items: center;">
+                <div class="reveal-left delay-200 h-100" style="order: -1;">
+                    <img src="governance_section_ethics.png" alt="Ethics & Accountability"
+                        style="width: 100%; height: 100%; min-height: 500px; object-fit: cover; border-radius: 4px; box-shadow: var(--rk-shadow-md);">
+                </div>
 
-            <p class="reveal-up delay-100" style="color: var(--c-white); margin-bottom: 2rem;">Royal Kings Lode Mining
-                promotes ethical behavior and responsible conduct across all operational levels.</p>
+                <div class="reveal-right">
+                    <div class="gold-line"></div>
+                    <h2 style="color: var(--c-white);">Ethical Conduct & Corporate Responsibility</h2>
 
-            <p style="color: var(--c-white);" class="reveal-up delay-100">Our ethical framework includes:</p>
-            <ul class="bullet-list reveal-up delay-200">
-                <li>Zero tolerance for corruption</li>
-                <li>Transparent stakeholder engagement</li>
-                <li>Responsible procurement practices</li>
-                <li>Whistleblowing and reporting mechanisms (where applicable)</li>
-                <li>Commitment to lawful and ethical operations</li>
-            </ul>
+                    <p style="color: var(--c-gray-200); margin-bottom: 2rem;">Royal Kings Lode Mining
+                        promotes ethical behavior and responsible conduct across all operational levels.</p>
+
+                    <p style="color: var(--c-white);">Our ethical framework includes:</p>
+                    <ul class="bullet-list">
+                        <li>Zero tolerance for corruption</li>
+                        <li>Transparent stakeholder engagement</li>
+                        <li>Responsible procurement practices</li>
+                        <li>Whistleblowing and reporting mechanisms (where applicable)</li>
+                        <li>Commitment to lawful and ethical operations</li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- SECTION 8 — CLOSING -->
+    <!-- SECTION 9 — CLOSING -->
     <section>
         <div class="container max-w-prose text-center">
             <div class="gold-line gold-line-center reveal-scale"></div>
@@ -1106,8 +1335,9 @@
 
                 <!-- Brand Column -->
                 <div class="rk-footer-brand">
-                    <a href="index.html" class="rk-logo-text" aria-label="Homepage" style="text-decoration: none;">
-                        RKLM<span style="color: var(--rk-gold);">.</span>
+                    <a href="index.html" class="rk-logo-img" aria-label="Homepage"
+                        style="text-decoration: none; display: inline-block; margin-bottom: 1.5rem;">
+                        <img src="logo.png" alt="RKLM Logo" style="height: 110px; width: auto;">
                     </a>
                     <p>A UK-headquartered mining corporation executing disciplined resource development across global
                         jurisdictions.</p>
@@ -1146,9 +1376,7 @@
             <!-- Legal Bar -->
             <div class="rk-footer-bottom">
                 <div class="rk-disclaimer">
-                    Information presented on this website is provided for corporate and informational purposes only and
-                    does not constitute an offer of securities or a solicitation to the public. Project information is
-                    indicative and subject to ongoing technical assessment.
+
                 </div>
                 <div class="rk-copyright">
                     &copy; <span id="rk-current-year"></span> Royal Kings Lode Mining. All rights reserved.
